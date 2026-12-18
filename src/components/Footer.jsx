@@ -2,7 +2,7 @@ import React from 'react';
 import { MapPin, Phone, Mail, Globe, Heart, ArrowUp, ExternalLink } from 'lucide-react';
 import { gymInfo } from '../data/scheduleData';
 
-export default function Footer({ onOpenEnroll, onNavigate }) {
+export default function Footer({ onNavigate }) {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -42,14 +42,6 @@ export default function Footer({ onOpenEnroll, onNavigate }) {
               Building strength, confidence, and character — one skill at a time. Serving Denver families with recreational gymnastics, GymNinjas, birthday parties, and competitive USAG teams.
             </p>
 
-            <div className="pt-2">
-              <button
-                onClick={onOpenEnroll}
-                className="font-bold text-xs px-5 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white shadow-lg shadow-pink-600/20 transition-all"
-              >
-                Enroll Child Online
-              </button>
-            </div>
           </div>
 
           {/* Col 2: Quick Links */}

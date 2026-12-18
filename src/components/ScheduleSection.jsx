@@ -4,7 +4,7 @@ import { classes, classCategories, gymInfo } from '../data/scheduleData';
 
 const daysOfWeek = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-export default function ScheduleSection({ activeTheme, onSelectClassToEnroll }) {
+export default function ScheduleSection({ activeTheme }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedDay, setSelectedDay] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -211,13 +211,6 @@ export default function ScheduleSection({ activeTheme, onSelectClassToEnroll }) 
                   <span className="text-xs font-medium text-gray-500">
                     Continuous re-enrollment
                   </span>
-                  <button
-                    onClick={() => onSelectClassToEnroll(c)}
-                    className={`text-xs font-extrabold px-5 py-2.5 rounded-xl flex items-center gap-1.5 transition-all shadow-md ${activeTheme.buttonPrimary}`}
-                  >
-                    Select & Enroll
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
                 </div>
 
               </div>

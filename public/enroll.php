@@ -1,7 +1,7 @@
 <?php
 /**
  * Resilience Gymnastics Academy - Class Enrollment & Inquiry Handler
- * Submits enrollment requests directly to frontdesk+enroll@rgagymnast.com
+ * Submits enrollment requests to the destination configured in enroll-config.php
  */
 
 // Allow cross-origin requests from development environments (e.g. localhost)
@@ -69,8 +69,17 @@ if (!filter_var($parentEmail, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-// Destination email
-$to = "frontdesk+enroll@rgagymnast.com";
+// Append ?testEmail=1 to the request to send to the fixed test mailbox.
+// Do not accept an arbitrary address from a request, which would turn this
+// endpoint into an email relay.
+$defaultRecipient = 'frontdesk+enroll@rgagymnast.com';
+$configuredRecipient = require __DIR__ . '/enroll-config.php';
+$productionRecipient = is_string($configuredRecipient) && filter_var($configuredRecipient, FILTER_VALIDATE_EMAIL)
+    ? $configuredRecipient
+    : $defaultRecipient;
+$to = ($_GET['testEmail'] ?? '') === '1'
+    ? 'colin.shield+enroll@gmail.com'
+    : $productionRecipient;
 
 // Email Subject
 $subject = "[{$formType}] {$childName} - " . ($className !== 'N/A' ? $className : 'Gymnastics Inquiry');

@@ -6,7 +6,7 @@ import {
 import { gymInfo, values, eventsData, stockPhotos } from '../data/scheduleData';
 import AnnouncementBanner from '../components/AnnouncementBanner';
 
-export default function HomePage({ activeTheme, onNavigate, onOpenEnroll, onOpenTrial }) {
+export default function HomePage({ activeTheme, onNavigate, onOpenTrial }) {
   const testimonials = [
     {
       quote: "My daughter loves Resilience! She has never gotten better coaching or felt more cared about. The coaches are attentive, encouraging, and celebrate every milestone.",
@@ -167,12 +167,6 @@ export default function HomePage({ activeTheme, onNavigate, onOpenEnroll, onOpen
                           Tots, Rec Girls & Boys, Ninjas & Team
                         </div>
                       </div>
-                      <button
-                        onClick={() => onOpenEnroll()}
-                        className="text-xs font-bold bg-pink-600 hover:bg-pink-700 text-white px-3.5 py-2 rounded-lg transition-colors shrink-0"
-                      >
-                        Enroll Child
-                      </button>
                     </div>
                   </div>
                 </div>

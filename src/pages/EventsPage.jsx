@@ -160,7 +160,7 @@ export default function EventsPage({ activeTheme }) {
                     </button>
                     <a
                       href={parentsNightOut.flyerImage}
-                      download="Resilience-Gymnastics-Parents-Night-Out-December-19-2026.png"
+                      download="Resilience-Gymnastics-Parents-Night-Out-December-19-2026.jpeg"
                       className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs shadow-sm shadow-pink-500/20 transition-all"
                     >
                       <Download className="w-3.5 h-3.5" />

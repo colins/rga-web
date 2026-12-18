@@ -183,6 +183,10 @@ The home page displays an important announcement scrolling banner powered by `sr
 
 ## Troubleshooting & Common Issues
 
+### Testing enrollment email delivery
+
+Add `?testEmail=1` to the page URL (for example, `https://rgagymnast.com/?testEmail=1`) before submitting an enrollment or team evaluation form. The request will be sent to `colin.shield+enroll@gmail.com`; without the parameter, it goes to the production destination configured in `public/enroll-config.php`. The handler accepts only this fixed test destination, not an arbitrary address from the request.
+
 - **Site ground Cache / Changes Not Updating Immediately**:
   SiteGround uses NGINX Direct Delivery and dynamic caching.
   To flush cache: In **Site Tools**, go to **Speed** > **Caching** > **Dynamic Cache** and click **Flush Cache**.

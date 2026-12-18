@@ -74,32 +74,19 @@ Please contact me to schedule a team evaluation assessment!`
 
     try {
       // Primary: Post to native SiteGround backend (/enroll.php)
-      const primaryEndpoint = '/enroll.php';
-      let response;
-      try {
-        response = await fetch(primaryEndpoint, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-      } catch (networkErr) {
-        // Fallback for local development if /enroll.php is unreachable on localhost
-        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-          response = await fetch(`https://rgagymnast.com/enroll.php`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(payload)
-          });
-        } else {
-          throw networkErr;
-        }
-      }
+      const testEmailParam = new URLSearchParams(window.location.search).get('testEmail') === '1'
+        ? '?testEmail=1'
+        : '';
+      const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      const endpoint = `${isLocal ? 'https://rgagymnast.com' : ''}/enroll.php${testEmailParam}`;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
 
       const data = await response.json().catch(() => null);
 

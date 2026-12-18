@@ -8,7 +8,7 @@ import { classes, classCategories, gymInfo } from '../data/scheduleData';
 
 const daysOfWeek = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-export default function ClassesPage({ activeTheme, onSelectClassToEnroll, onOpenEnroll }) {
+export default function ClassesPage({ activeTheme }) {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedDay, setSelectedDay] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -249,16 +249,6 @@ export default function ClassesPage({ activeTheme, onSelectClassToEnroll, onOpen
                       </div>
                     </div>
 
-                    {/* Bottom CTA */}
-                    <div className="p-6 pt-0">
-                      <button
-                        onClick={() => onSelectClassToEnroll(item)}
-                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs shadow-md shadow-pink-500/20 transition-all"
-                      >
-                        Enroll in This Class
-                        <ArrowRight className="w-4 h-4" />
-                      </button>
-                    </div>
                   </div>
                 ))}
               </div>
@@ -322,12 +312,6 @@ export default function ClassesPage({ activeTheme, onSelectClassToEnroll, onOpen
 
             <div className="p-4 bg-gray-50 border-t border-gray-200 text-xs text-gray-500 flex items-center justify-between">
               <span>* Schedule verified with Resilience Gymnastics Academy Fall 2026 published schedule.</span>
-              <button
-                onClick={() => onOpenEnroll()}
-                className="font-bold text-pink-600 hover:text-pink-700"
-              >
-                Need assistance selecting a level? Contact us →
-              </button>
             </div>
           </div>
         )}
@@ -444,12 +428,6 @@ export default function ClassesPage({ activeTheme, onSelectClassToEnroll, onOpen
             Our friendly coaching staff is always happy to recommend the ideal class based on your child's age, motor experience, and interest.
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <button
-              onClick={() => onOpenEnroll()}
-              className="px-6 py-3 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs shadow-md shadow-pink-500/20"
-            >
-              Request Class Consultation
-            </button>
             <a
               href={`tel:${gymInfo.phone}`}
               className="px-6 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs"

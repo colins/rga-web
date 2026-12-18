@@ -2,7 +2,7 @@ import React from 'react';
 import { DollarSign, ShieldCheck, RefreshCw, CalendarCheck, Percent, HelpCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { gymInfo } from '../data/scheduleData';
 
-export default function TuitionPolicySection({ activeTheme, onOpenEnroll }) {
+export default function TuitionPolicySection({ activeTheme }) {
   return (
     <section id="tuition" className="py-20 bg-slate-900 text-white relative overflow-hidden">
       
@@ -58,12 +58,6 @@ export default function TuitionPolicySection({ activeTheme, onOpenEnroll }) {
               </ul>
             </div>
 
-            <button
-              onClick={() => onOpenEnroll()}
-              className="mt-8 w-full font-bold text-xs py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white transition-colors"
-            >
-              Enroll in 60-Min Class
-            </button>
           </div>
 
           {/* 90 Minute Classes (Featured) */}
@@ -100,12 +94,6 @@ export default function TuitionPolicySection({ activeTheme, onOpenEnroll }) {
               </ul>
             </div>
 
-            <button
-              onClick={() => onOpenEnroll()}
-              className="mt-8 w-full font-extrabold text-xs py-3.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white shadow-lg shadow-pink-600/30 transition-all"
-            >
-              Enroll in 90-Min Class
-            </button>
           </div>
 
           {/* Membership & Discounts */}
@@ -136,12 +124,6 @@ export default function TuitionPolicySection({ activeTheme, onOpenEnroll }) {
 
             </div>
 
-            <button
-              onClick={() => onOpenEnroll()}
-              className="mt-8 w-full font-bold text-xs py-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white transition-colors"
-            >
-              Ask About Sibling Rates
-            </button>
           </div>
 
         </div>

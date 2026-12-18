@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Menu, X, ExternalLink } from 'lucide-react';
 import { gymInfo } from '../data/scheduleData';
 
-export default function Navbar({ activeTheme, onOpenEnroll, currentPath, onNavigate }) {
+export default function Navbar({ activeTheme, currentPath, onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (path, e) => {
@@ -124,13 +124,6 @@ export default function Navbar({ activeTheme, onOpenEnroll, currentPath, onNavig
                 );
               })}
 
-              {/* CTA Button */}
-              <button
-                onClick={() => onOpenEnroll()}
-                className={`font-extrabold text-xs px-4 xl:px-5 py-2.5 rounded-xl transition-all transform hover:-translate-y-0.5 shadow-md shrink-0 ${activeTheme.buttonPrimary}`}
-              >
-                Enroll Child
-              </button>
             </div>
 
             {/* Mobile / Tablet Actions */}
@@ -180,17 +173,6 @@ export default function Navbar({ activeTheme, onOpenEnroll, currentPath, onNavig
               );
             })}
 
-            <div className="pt-3 border-t border-gray-100 space-y-2">
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenEnroll();
-                }}
-                className={`w-full text-center font-bold text-xs py-3 rounded-xl ${activeTheme.buttonPrimary}`}
-              >
-                Enroll Child Online
-              </button>
-            </div>
           </div>
         )}
       </nav>

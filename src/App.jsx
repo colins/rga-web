@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import EnrollmentModal from './components/EnrollmentModal';
 import HomePage from './pages/HomePage';
 import ClassesPage from './pages/ClassesPage';
 import EventsPage from './pages/EventsPage';
@@ -26,9 +25,6 @@ export default function App() {
     return '/';
   });
 
-  const [enrollModalOpen, setEnrollModalOpen] = useState(false);
-  const [selectedClassForEnroll, setSelectedClassForEnroll] = useState(null);
-  const [isTrialMode, setIsTrialMode] = useState(false);
 
   // Sync with browser back/forward history
   useEffect(() => {
@@ -49,18 +45,6 @@ export default function App() {
     }
   };
 
-  const handleOpenEnroll = (classObj = null) => {
-    setSelectedClassForEnroll(classObj);
-    setIsTrialMode(false);
-    setEnrollModalOpen(true);
-  };
-
-  const handleOpenTrial = (classObj = null) => {
-    setSelectedClassForEnroll(classObj);
-    setIsTrialMode(true);
-    setEnrollModalOpen(true);
-  };
-
   // Render current view
   const renderCurrentPage = () => {
     switch (currentPath) {
@@ -68,8 +52,6 @@ export default function App() {
         return (
           <ClassesPage
             activeTheme={activeTheme}
-            onSelectClassToEnroll={handleOpenEnroll}
-            onOpenEnroll={handleOpenEnroll}
           />
         );
       case '/events':
@@ -77,7 +59,7 @@ export default function App() {
       case '/birthday-parties':
         return <BirthdayPartiesPage activeTheme={activeTheme} />;
       case '/team':
-        return <TeamPage activeTheme={activeTheme} onOpenEnroll={handleOpenEnroll} />;
+        return <TeamPage activeTheme={activeTheme} />;
       case '/team-meets':
         return <TeamMeetsPage />;
       case '/about':
@@ -88,8 +70,6 @@ export default function App() {
           <HomePage
             activeTheme={activeTheme}
             onNavigate={navigate}
-            onOpenEnroll={handleOpenEnroll}
-            onOpenTrial={handleOpenTrial}
           />
         );
     }
@@ -101,7 +81,6 @@ export default function App() {
       {/* Header Navigation */}
       <Navbar
         activeTheme={activeTheme}
-        onOpenEnroll={() => handleOpenEnroll()}
         currentPath={currentPath}
         onNavigate={navigate}
       />
@@ -113,16 +92,7 @@ export default function App() {
 
       {/* Global Footer */}
       <Footer
-        onOpenEnroll={() => handleOpenEnroll()}
         onNavigate={navigate}
-      />
-
-      {/* Enrollment & Trial Request Modal */}
-      <EnrollmentModal
-        isOpen={enrollModalOpen}
-        onClose={() => setEnrollModalOpen(false)}
-        selectedClass={selectedClassForEnroll}
-        isTrialMode={isTrialMode}
       />
 
     </div>
