@@ -40,7 +40,7 @@
 .animate-marquee-scroll {
   display: inline-flex;
   white-space: nowrap;
-  animation: marquee-scroll 32s linear infinite;
+  animation: marquee-scroll 42.67s linear infinite;
   will-change: transform;
 }
 
