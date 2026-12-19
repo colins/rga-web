@@ -40,11 +40,12 @@ export default function AnnouncementBanner({ onNavigate }) {
     let isMounted = true;
     const githubRawUrl = 'https://raw.githubusercontent.com/colins/rga-web/main/src/data/announcement.json';
 
+    const fetchLocalAnnouncement = () =>
+      fetch(`/announcement.json?_cb=${Date.now()}`).then((res) => (res.ok ? res.json() : null));
+
     fetch(`${githubRawUrl}?_cb=${Date.now()}`)
-      .then((res) => {
-        if (res.ok) return res.json();
-        return fetch(`/announcement.json?_cb=${Date.now()}`).then((r) => (r.ok ? r.json() : null));
-      })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => (isAnnouncementActive(data) ? data : fetchLocalAnnouncement()))
       .then((data) => {
         if (isMounted && data && typeof data === 'object' && data.text) {
           setAnnouncement(data);
