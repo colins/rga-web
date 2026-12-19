@@ -35,17 +35,34 @@ export default function AnnouncementBanner({ onNavigate }) {
     return () => clearInterval(timer);
   }, [announcement]);
 
-  // Fetch updated announcement from GitHub (or local server) so edits on GitHub show up without redeploying
+  // Fetch the current announcement from GitHub's Contents API. The raw content
+  // CDN can return a stale but successful response, so it must not override the
+  // deployed copy when that response is expired.
   useEffect(() => {
     let isMounted = true;
-    const githubRawUrl = 'https://raw.githubusercontent.com/colins/rga-web/main/src/data/announcement.json';
+    const githubApiUrl = 'https://api.github.com/repos/colins/rga-web/contents/src/data/announcement.json?ref=main';
 
     const fetchLocalAnnouncement = () =>
       fetch(`/announcement.json?_cb=${Date.now()}`).then((res) => (res.ok ? res.json() : null));
 
-    fetch(`${githubRawUrl}?_cb=${Date.now()}`)
-      .then((res) => (res.ok ? res.json() : null))
+    const fetchGithubAnnouncement = () =>
+      fetch(githubApiUrl, {
+        headers: { Accept: 'application/vnd.github+json' },
+        cache: 'no-store'
+      }).then(async (res) => {
+        if (!res.ok) return null;
+        const file = await res.json();
+        if (file.encoding !== 'base64' || !file.content) return null;
+
+        const binary = atob(file.content.replace(/\s/g, ''));
+        const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+        return JSON.parse(new TextDecoder().decode(bytes));
+      });
+
+    fetchGithubAnnouncement()
+      .catch(() => null)
       .then((data) => (isAnnouncementActive(data) ? data : fetchLocalAnnouncement()))
+      .catch(() => null)
       .then((data) => {
         if (isMounted && data && typeof data === 'object' && data.text) {
           setAnnouncement(data);
